@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>To-Do List Application</display-name>
+    <description>Application de gestion de tâches avec JSTL, Servlet et JDBC</description>
+
+    <!-- Configuration de l'encodage UTF-8 -->
+    <request-character-encoding>UTF-8</request-character-encoding>
+    <response-character-encoding>UTF-8</response-character-encoding>
+
+    <!-- Déclaration explicite du servlet -->
+    <servlet>
+        <servlet-name>TaskServlet</servlet-name>
+        <servlet-class>com.example.todolist.servlet.TaskServlet</servlet-class>
+    </servlet>
+    
+    <servlet-mapping>
+        <servlet-name>TaskServlet</servlet-name>
+        <url-pattern>/tasks</url-pattern>
+    </servlet-mapping>
+
+    <!-- Page d'accueil -->
+    <welcome-file-list>
+        <welcome-file>tasks</welcome-file>
+        <welcome-file>task-list.jsp</welcome-file>
+    </welcome-file-list>
+
+
+    <!-- Configuration des erreurs -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/error.jsp</location>
+    </error-page>
+    
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/views/error.jsp</location>
+    </error-page>
+
+</web-app>
